@@ -61,7 +61,7 @@ export function HeroSection() {
               Our Town Properties | Wilson, NC
             </p>
             <h1 className="mt-4 max-w-2xl font-serif text-4xl leading-[1.08] text-[#f4ead4] sm:text-5xl lg:text-6xl">
-              Your next move starts with local expertise.
+              Real estate advice for your next move in Wilson, NC.
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-[#d9ceb8] sm:text-lg">
               Request a home value review, get help with a property, or compare your selling options with Mike Eatmon and Our Town Properties.

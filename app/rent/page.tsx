@@ -6,8 +6,8 @@ import { PageTracker } from "../components/black-diamond/PageTracker";
 import { publicPageMetadata } from "../lib/publicMetadata";
 
 export const metadata: Metadata = publicPageMetadata({
-  title: "Rental-to-Homeownership Plan in Wilson, NC",
-  description: "Request a practical rental-to-homeownership readiness review for Wilson or Eastern North Carolina without an affordability or eligibility promise.",
+  title: "From Renting to Buying a Home in Wilson, NC",
+  description: "Thinking of buying after renting in Wilson, NC? Ask for a local review of your timing and next steps. The review does not determine loan eligibility.",
   path: "/rent",
 });
 
@@ -20,7 +20,7 @@ export default function RentPage() {
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.86fr_1.14fr] lg:items-start">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#22c6d2]">Renter-to-owner guidance</p>
-            <h1 className="mt-4 font-serif text-5xl leading-tight text-[#f4ead4] sm:text-6xl">Make the next housing decision with a local plan.</h1>
+            <h1 className="mt-4 font-serif text-5xl leading-tight text-[#f4ead4] sm:text-6xl">From renting to buying in Wilson, NC.</h1>
             <p className="mt-5 max-w-xl text-lg leading-8 text-[#d9ceb8]">Request a practical rental-to-homeownership readiness review for Wilson or Eastern North Carolina. A human will review the details before sharing next steps.</p>
           </div>
           <BuyerIntentSection surface="renter_page" preset="renter" />

@@ -4,8 +4,8 @@ import { HomepageStructuredData } from "./components/seo/HomepageStructuredData"
 import { publicPageMetadata } from "./lib/publicMetadata";
 
 export const metadata: Metadata = publicPageMetadata({
-  title: "Ask Magic Mike | Wilson, NC Real Estate Guidance",
-  description: "Local home value guidance, seller strategy, and real estate answers from Mike Eatmon and Our Town Properties in Wilson, North Carolina.",
+  title: "Wilson, NC Real Estate Advice | Ask Magic Mike",
+  description: "Ask Mike Eatmon of Our Town Properties about your next move in Wilson, NC. Request a home value review, compare selling options or ask about a property.",
   path: "/",
 });
 
