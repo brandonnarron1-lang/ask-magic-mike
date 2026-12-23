@@ -6,13 +6,13 @@ describe("review planner social identity", () => {
     expect(metadata.alternates).toEqual({ canonical: "/plan" });
     expect(metadata.robots).toEqual({ index: true, follow: true });
     expect(metadata.openGraph).toMatchObject({
-      title: "Real Estate Review Planner | Ask Magic Mike",
+      title: "Moving Checklist for Wilson, NC | Ask Magic Mike",
       url: "/plan",
       siteName: "Ask Magic Mike",
     });
     expect(metadata.twitter).toMatchObject({
       card: "summary_large_image",
-      title: "Real Estate Review Planner | Ask Magic Mike",
+      title: "Moving Checklist for Wilson, NC | Ask Magic Mike",
       images: ["/brand/black-diamond/og-card-1200x630.jpg"],
     });
   });
