@@ -8,7 +8,7 @@ import { publicPageMetadata } from "../lib/publicMetadata";
 
 export const metadata: Metadata = publicPageMetadata({
   title: "Home Value Review in Wilson, NC",
-  description: "Request a broker-reviewed home value and sale-readiness conversation from Mike Eatmon and Our Town Properties. No instant automated estimate or guaranteed value.",
+  description: "Request a Wilson, NC home value review from Mike Eatmon at Our Town Properties. A broker reviews your home without promising an instant estimate or a sale price.",
   path: "/home-value",
   socialImage: { src: "https://www.askmagicmike.com/launch-20261013/seller-og.jpg", alt: "Ask Magic Mike: request a local home value review from Our Town Properties. No instant valuation promised." },
 });

@@ -6,8 +6,8 @@ import { PublicMikeContact } from "../components/black-diamond/PublicMikeContact
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = publicPageMetadata({
-  title: "Contact Ask Magic Mike and Our Town Properties",
-  description: "Choose the appropriate public intake or brokerage contact path for a Wilson-area property, seller, buyer, renter, or general real estate question.",
+  title: "Contact Magic Mike and Our Town Properties",
+  description: "Contact Mike Eatmon in Wilson, NC about a specific property or move. Find Mike’s direct contact options and the Our Town Properties office number.",
   path: "/contact",
 });
 

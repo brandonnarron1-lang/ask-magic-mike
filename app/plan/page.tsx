@@ -6,8 +6,8 @@ import { RealEstateReviewPlanner } from "../components/black-diamond/RealEstateR
 import { publicPageMetadata } from "../lib/publicMetadata";
 
 export const metadata: Metadata = publicPageMetadata({
-  title: "Real Estate Review Planner",
-  description: "Build a private, device-saved seller, buyer, homeowner, or relocation review plan before requesting local guidance.",
+  title: "Moving Checklist for Wilson, NC",
+  description: "Build a moving checklist for buying, selling or relocating in Wilson, NC. Save your plan on this device and revisit it when your timing changes.",
   path: "/plan",
 });
 
@@ -24,7 +24,7 @@ export default function PlanPage() {
           <div>
             <p className="amm-eyebrow">Real Estate Review Planner</p>
             <h1 className="mt-4 max-w-5xl font-serif text-5xl leading-[1.02] text-[#f4ead4] sm:text-6xl lg:text-7xl">
-              Make the next move clearer before you make it final.
+              Build your Wilson, NC moving checklist.
             </h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-[#d9ceb8]">
               Build a focused seller, buyer, homeowner, or relocation plan from practical milestones—then return to it on this device whenever your timing changes.
