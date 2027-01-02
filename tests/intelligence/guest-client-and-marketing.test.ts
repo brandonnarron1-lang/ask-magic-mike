@@ -3,12 +3,12 @@ import { randomUUID } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
 import { createGuestExperienceClient, emptyGuestClientState, saveGuestDraft } from "../../app/lib/client/guestExperienceClient";
 import { experienceContract } from "../../app/lib/experienceContract";
-import { answerFromApprovedSources } from "../../src/lib/intelligence/public-knowledge";
+import { answerFromApprovedSources, approvedPublicSources } from "../../src/lib/intelligence/public-knowledge";
 import { reviewedFortnightExport, reviewedLaunchWorkItem } from "../../src/lib/content/reviewed-launch-work-item";
 
 describe("independent R3 public client / existing-kit marketing preparation, not native beta", () => {
   it("reads the bundled contract and cited guidance with no staff/account credentials", async () => {
-    const reply = answerFromApprovedSources("buy a home", { now: new Date("2026-10-18T00:00:00Z") });
+    const reply = answerFromApprovedSources("buy a home", { now: new Date(Date.parse(approvedPublicSources[0].fetchedAt) + 3_600_000) });
     const transport = vi.fn(async (input: RequestInfo | URL) => Response.json(String(input).endsWith("/api/experience/v1") ? experienceContract : reply));
     const client = createGuestExperienceClient(transport);
     expect(await client.contract()).toEqual(experienceContract); expect(await client.ask("buy a home")).toEqual(reply);
@@ -19,7 +19,7 @@ describe("independent R3 public client / existing-kit marketing preparation, not
   });
   it("surfaces permission/provider failure and refuses malicious citation links", async () => {
     await expect(createGuestExperienceClient(vi.fn(async()=>new Response(null,{status:403}))).ask("buy a home")).rejects.toThrow("guidance_unavailable");
-    const reply = answerFromApprovedSources("buy a home", { now: new Date("2026-10-18T00:00:00Z") });
+    const reply = answerFromApprovedSources("buy a home", { now: new Date(Date.parse(approvedPublicSources[0].fetchedAt) + 3_600_000) });
     reply.citations[0].url = "https://untrusted.example";
     await expect(createGuestExperienceClient(vi.fn(async()=>Response.json(reply))).ask("buy a home")).rejects.toThrow("guidance_citation_invalid");
     expect(()=>createGuestExperienceClient(vi.fn(),"https://untrusted.example")).toThrow("canonical_public_origin_required");

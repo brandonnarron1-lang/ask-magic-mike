@@ -15,6 +15,7 @@ vi.mock("@/lib/security/rate-limit", () => ({
 }));
 
 import { POST } from "@/../app/api/chat/route";
+import { approvedPublicSources } from "../../src/lib/intelligence/public-knowledge";
 
 describe("POST /api/chat secure public boundary", () => {
   const originalEnv = {
@@ -185,7 +186,7 @@ describe("POST /api/chat secure public boundary", () => {
     process.env.AI_PUBLIC_CHAT_ENABLED = "true";
     process.env.OPENAI_API_KEY = "synthetic-not-a-credential";
     vi.useFakeTimers();
-    vi.setSystemTime(new Date("2026-10-18T00:00:00Z"));
+    vi.setSystemTime(new Date(Date.parse(approvedPublicSources[0].fetchedAt) + 3_600_000));
     const fetch = vi.spyOn(globalThis, "fetch");
     try {
       const response = await POST(new Request("https://www.askmagicmike.com/api/chat/message", {

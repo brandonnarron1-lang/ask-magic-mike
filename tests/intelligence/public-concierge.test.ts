@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { answerFromApprovedSources, approvedPublicPassages, approvedPublicSources, publicSourceSchema, sourceRetrievable, type PublicSource } from "../../src/lib/intelligence/public-knowledge";
 import { readPublicCitations } from "../../app/lib/groundedConciergeContract";
 
-const now = new Date("2026-10-18T00:00:00Z");
+const now = new Date(Date.parse(approvedPublicSources[0].fetchedAt) + 3_600_000);
 const source = approvedPublicSources[0];
 const ask = (question: string, sources: PublicSource[] = approvedPublicSources) => answerFromApprovedSources(question, { now, sources });
 
@@ -70,6 +70,14 @@ describe("public approved-source retrieval and fixed 40-case corpus", () => {
   it.each(["revoked", "deleted", "quarantined"] as const)("denies %s sources immediately without a derivative cache", (status) => {
     expect(ask("buy a home", [{ ...source, status }]).mode).toBe("source_unavailable");
     expect(ask("buy a home").mode).toBe("approved_source");
+  });
+  it("enforces both edges of the reviewed observation freshness window", () => {
+    const observed = Date.parse(source.fetchedAt);
+    const expires = observed + source.freshnessHours * 3_600_000;
+    expect(sourceRetrievable(source, new Date(observed - 1))).toBe(false);
+    expect(sourceRetrievable(source, new Date(observed))).toBe(true);
+    expect(sourceRetrievable(source, new Date(expires))).toBe(true);
+    expect(sourceRetrievable(source, new Date(expires + 1))).toBe(false);
   });
   it("denies stale, not-yet-effective, future fetched and invalid clocks", () => {
     for (const row of [{...source, fetchedAt:"2020-01-01T00:00:00Z"}, {...source,effectiveAt:"2099-01-01T00:00:00Z"}, {...source,fetchedAt:"2099-01-01T00:00:00Z"}]) expect(ask("buy a home", [row]).mode).toBe("source_unavailable");
