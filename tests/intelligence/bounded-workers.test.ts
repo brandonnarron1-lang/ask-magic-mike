@@ -7,10 +7,10 @@ import { experienceContract } from "../../app/lib/experienceContract";
 import { CURRENT_LAUNCH_TEMPLATE } from "../../src/lib/content/reviewed-launch-work-item";
 import kit from "../../public/launch-20261013/share-manifest-20261021.json";
 
-const now = new Date("2026-10-18T00:00:00Z");
+const now = new Date(Date.parse(approvedPublicSources[0].fetchedAt) + 3_600_000);
 const principal: WorkerPrincipal = { actor: "synthetic-operator", tenant: "ask-magic-mike", permittedRoles: workerRoles, permittedLeadIds: [] };
 export const workerFixture = (role: WorkerJob["role"]): WorkerJob => ({ version: WORKER_VERSION, tenant: "ask-magic-mike", actor: principal.actor,
-  role, eventId: randomUUID(), entityId: "owned-contract", entityVersion: "owned-v1", sourceVersions: currentWorkerSourceVersions(), deadline: "2026-10-18T01:00:00Z",
+  role, eventId: randomUUID(), entityId: "owned-contract", entityVersion: "owned-v1", sourceVersions: currentWorkerSourceVersions(), deadline: new Date(now.getTime() + 3_600_000).toISOString(),
   risk: "read_draft_review", approval: "human_required", budget: { steps: 8, tokens: 0, costUsd: 0 },
   input: { question: "Help me buy a home", offer: "buyer", source: approvedPublicSources[0], checkpoint: null } });
 const context = { now, principal };

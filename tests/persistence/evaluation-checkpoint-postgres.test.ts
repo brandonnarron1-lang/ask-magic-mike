@@ -8,9 +8,9 @@ import { bind, install, localQuery, psql, startDatabase, stopDatabase } from "..
 import { evaluationBudget, restoreEvaluationCheckpoint } from "../../src/lib/intelligence/evaluation-budget";
 import { journaledEvaluationBudget, openEvaluationJournal, type EvaluationJournal } from "../../src/lib/intelligence/evaluation-journal";
 import { generateGroundedAnswer, type DevelopmentBinding } from "../../src/lib/intelligence/grounded-generation";
-import { approvedPublicPassages } from "../../src/lib/intelligence/public-knowledge";
+import { approvedPublicPassages, approvedPublicSources } from "../../src/lib/intelligence/public-knowledge";
 
-const ref="b".repeat(40),actor="synthetic-evaluation-operator",now=new Date("2026-10-18T00:00:00Z");
+const ref="b".repeat(40),actor="synthetic-evaluation-operator",now=new Date(Date.parse(approvedPublicSources[0].fetchedAt) + 3_600_000);
 const binding:DevelopmentBinding={apiKey:"synthetic-noncredential",projectId:"proj_synthetic",projectName:"Ask Magic Mike R2 Development",organizationId:"org-synthetic",organizationName:"EyesUp Industries",excludedProjectIds:["proj_syntheticDefault"],verifiedNonproduction:true};
 function capture(db:"amm_qa_upgrade"|"amm_qa_fresh"){
  const session=randomUUID();return JSON.parse(psql(bind("SELECT capture_public_lead_v1($1::jsonb,$2::jsonb,'{}'::jsonb,'disabled')",[JSON.stringify({id:session}),JSON.stringify({first_name:"INTERNAL QA",last_name:"DO NOT CONTACT",session_id:session,lead_type:"buyer",primary_intent:"buy",source:"internal_qa",email:"checkpoint@example.test",is_test:true,communication_suppressed:true,email_suppressed:true,sms_suppressed:true,request_idempotency_key:session})]),db)).lead_id as string;

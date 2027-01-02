@@ -397,7 +397,7 @@ describe("Ask Mike conversion clarity and keyboard access", () => {
     }
 
     expect(read("app/ask/page.tsx")).toContain(
-      "Ask Mike. Get a practical local next step.",
+      "Ask Mike a Wilson real estate question.",
     );
     expect(read("app/ask/page.tsx")).not.toContain("advisor interface");
     expect(read("app/components/black-diamond/AskMikeChatPanel.tsx")).not.toContain(

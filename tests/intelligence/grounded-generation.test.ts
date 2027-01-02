@@ -4,7 +4,7 @@ import { generateGroundedAnswer, type DevelopmentBinding } from "../../src/lib/i
 import { approvedPublicPassages, approvedPublicSources } from "../../src/lib/intelligence/public-knowledge";
 
 const binding: DevelopmentBinding = { apiKey: "synthetic-noncredential", projectId: "proj_synthetic", projectName: "Ask Magic Mike R2 Development", organizationId: "org-synthetic", organizationName: "EyesUp Industries", excludedProjectIds: ["proj_syntheticDefault"], verifiedNonproduction: true };
-const now = new Date("2026-10-18T00:00:00Z"), passage = approvedPublicPassages.find(p => p.intent === "buyer")!;
+const now = new Date(Date.parse(approvedPublicSources[0].fetchedAt) + 3_600_000), passage = approvedPublicPassages.find(p => p.intent === "buyer")!;
 function fixture() {
   const budget = { reserve: vi.fn(async () => ({ authorized: true })), settle: vi.fn(async () => {}), hold: vi.fn(async () => {}) };
   const data = { id: "synthetic-response", status: "completed", usage: { input_tokens: 100, output_tokens: 100 },

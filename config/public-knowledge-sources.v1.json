@@ -13,7 +13,7 @@
     "fieldMapping": {"passage": "offers.{key}.required + claim + evidence", "destination": "offers.{key}.destination"},
     "effectiveAt": "2026-10-17T00:00:00Z",
     "upstreamModifiedAt": null,
-    "fetchedAt": "2026-10-17T21:05:48.635Z",
+    "fetchedAt": "2027-01-02T14:33:13.309Z",
     "freshnessHours": 720,
     "status": "active",
     "revocation": "deny retrieval immediately on revoked or deleted status; no persistent derivative cache or embeddings",

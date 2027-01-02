@@ -9,8 +9,8 @@ import Image from "next/image";
 import { mikePlatformAssets } from "@/lib/mikePlatformAssets";
 
 export const metadata: Metadata = publicPageMetadata({
-  title: "Seller Options in Wilson, NC",
-  description: "Discuss timing, preparation, repairs, listing strategy, and possible as-is paths with Mike Eatmon and Our Town Properties before deciding how to sell.",
+  title: "Home Selling Options in Wilson, NC",
+  description: "Compare selling your Wilson home as is with making repairs before listing. Ask Mike Eatmon about preparation, timing and a listing strategy for your home.",
   path: "/sell",
   socialImage: { src: "https://www.askmagicmike.com/launch-20261013/compare-selling-options-og-20261021.jpg", alt: "Compare selling options with Mike Eatmon and Our Town Properties. A property review comes before any offer or decision." },
 });
